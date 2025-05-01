@@ -1,0 +1,20 @@
+name: NPM Unit Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - .github/**
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - .github/**
+  workflow_dispatch:
+
+jobs:
+  Test-NodeJS-App:
+    uses: octodemo/reusable-workflow-demos/.github/workflows/reusable-nodejs-ci.yml@main
+    with:
+      appname: math-more-math

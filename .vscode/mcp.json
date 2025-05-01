@@ -1,0 +1,25 @@
+{ 
+    "servers": {
+        "githubServer": {
+        "command": "docker",
+        "args": [
+            "run",
+            "-i",
+            "--rm",
+            "-e",
+            "GITHUB_PERSONAL_ACCESS_TOKEN",
+            "ghcr.io/github/github-mcp-server:main",
+        ],
+        "envFile": "${workspaceFolder}/.env"
+        },
+        "postgres": {
+        "command": "docker",
+        "args": [
+            "run", 
+            "-i", 
+            "--rm", 
+            "mcp/postgres", 
+            "postgresql://postgres:postgres@host.docker.internal:5432/dev_db"]
+        }
+    }
+}

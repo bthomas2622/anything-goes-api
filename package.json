@@ -1,0 +1,21 @@
+{
+  "name": "anything-goes-api",
+  "version": "1.0.0",
+  "description": "JavaScript Node Anything Goes API",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "nodemon src/app.js",
+    "test": "mocha src/tests/test_pow_controller.js"
+  },
+  "author": "Ben Thomas",
+  "license": "ISC",
+  "dependencies": {
+    "chai": "^5.1.0",
+    "express": "^4.18.2",
+    "mocha": "^10.2.0",
+    "nodemon": "^3.0.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
+  }
+}

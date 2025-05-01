@@ -1,0 +1,33 @@
+{
+  "name": "math-more-math",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:16-bullseye",
+  
+  // Configure tool-specific properties.
+	"customizations": {
+		// Configure properties specific to VS Code.
+		"vscode": {
+			"settings": {},			
+			"extensions": [
+				"dbaeumer.vscode-eslint",
+        			"github.copilot",
+				"github.copilot-chat"
+			]
+		},
+     "codespaces": {
+      "openFiles": [
+        "index.js",
+        "test/test_math_utils.js"
+      ]
+    }
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+    
+  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [3000],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": "npm install"
+  
+}

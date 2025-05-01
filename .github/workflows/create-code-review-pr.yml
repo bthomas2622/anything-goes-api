@@ -1,0 +1,40 @@
+name: Create Code Review PR
+on:
+  workflow_dispatch:
+
+jobs:
+  create_pr:
+    name: Create a PR for Copilot Code Review
+    runs-on: ubuntu-latest
+
+    ## Permission Block
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [main]
+        
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Get current date timestamp
+      id: date
+      run: echo "::set-output name=date::$(date +'%Y%m%d%H%M%S')"
+
+    - name: Generate feature code
+      run: bash ./demo/new_code.sh
+
+    - name: Create Pull Request
+      uses: peter-evans/create-pull-request@v7
+      with:
+        committer: bthomas2622 <bthomas2622@github.com>
+        author: bthomas2622 <bthomas2622@github.com>
+        title: "New Factorial Endpoint"
+        branch: code-review-${{ steps.date.outputs.date }}
+        commit-message: "feat: factorial endpoint"
+        body: "This pull request introduces a new endpoint to calculate the factorial of a number and includes the necessary utility function to perform the calculation."
